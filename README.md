@@ -8,21 +8,22 @@ steady-state external CFD solve.
 
 ## Summary
 
-- Four-part airframe (nose cone, body tube, fin ×3, bulkhead), 407.5 mm long, 43.02 mm diameter
+- Four-part airframe (tangent ogive nose, body tube, fin ×3, bulkhead),
+  407.5 mm long, 43.02 mm diameter
 - Parts modelled separately rather than as one solid, so fin-root joints can be
   represented as bonded contacts in later structural analysis
-- Steady-state incompressible CFD at 30 m/s — M = 0.087, Re_L = 8.3 × 10⁵
-- Converged solution; drag coefficient 1.55 on 1.454 × 10⁻³ m² body frontal area
+- Three-run steady-state incompressible CFD study at 30 m/s — M = 0.087,
+  Re_L = 8.0 × 10⁵
+- Best estimate Cd = 1.276 on 1.454 × 10⁻³ m² body frontal area
 
-The computed drag coefficient is roughly 3× the expected value. The report documents
-the investigation into why: a suspected reversed freestream direction, non-physical
-pressure extrema traced to geometry modifications made to satisfy a Boolean operation,
-and an undersized flow domain.
+A reversed freestream direction was confirmed by controlled experiment and
+accounted for 29% of the original error. Enlarging the flow domain moved the
+result in the opposite direction to prediction, for reasons documented in the
+report. An independent OpenRocket cross-check agrees on friction drag to within
+9% and disagrees on pressure drag by a factor of 3.1, isolating the remaining
+error to one component.
 
 ## Status
 
-Result unverified. Verification items V-03 through V-07 remain open — see Section 9.
-
-## Tools
-
-SolidWorks · SimScale · OpenRocket
+Revision B, superseding Revision A. Verification items V-04, V-05 and V-06
+remain open; V-07 is closed with an unresolved discrepancy documented in §8.
